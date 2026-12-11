@@ -25,10 +25,10 @@ window.XE_BLOG_NOTICES = [
   {
     type: "Event & Notice",
     label: "Events & Notice Board",
-    title: "छठ पूजा की हार्दिक शुभकामनाएं",
-    description: "छठी मैया और सूर्य देव की कृपा आपके जीवन में सुख, समृद्धि और सफलता लाएं",
-    meta: ["Happy Chhath Puja", "छठ पूजा", "छठी मैया", "Liluah"],
-    whatsappText: "Hello X ELECTRONICES, I'm looking for a digital service."
+    title: "Tatkal Tickets Booking Are Now Live",
+    description: "Now You Can Book Confirm Tatkal Tickest for Your Travel",
+    meta: ["Tatkal Ticket", "Confirm Tickets", "Train Ticket", "Liluah"],
+    whatsappText: "Hello X ELECTRONICES, I Want to Book Tatkal Ticket."
   }
 ];
 
