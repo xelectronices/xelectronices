@@ -1422,6 +1422,128 @@ footer a{text-underline-offset:3px}
 }
 </style>
 
+
+<style id="xe-hero-readability-alignment-fix">
+/* 1) Improve contrast of the TRUSTED / SECURE / CONVENIENT label */
+.hero .eyebrow{
+  color:#fff4e8 !important;
+  background:linear-gradient(110deg,rgba(255,255,255,.10),rgba(255,255,255,.045)) !important;
+  border:1px solid rgba(232,198,135,.62) !important;
+  text-shadow:0 1px 2px rgba(0,0,0,.28) !important;
+  letter-spacing:.16em !important;
+}
+.hero .eyebrow i{
+  color:#f2d28d !important;
+  font-style:normal !important;
+}
+
+/* 2) Keep trust-card icon and text neatly aligned */
+.hero .trust-row{
+  display:flex !important;
+  align-items:stretch !important;
+  flex-wrap:wrap !important;
+  gap:12px !important;
+}
+.hero .trust-row > div{
+  display:grid !important;
+  grid-template-columns:32px minmax(0,1fr) !important;
+  grid-template-rows:auto auto !important;
+  column-gap:10px !important;
+  align-content:center !important;
+  align-items:center !important;
+  min-height:58px !important;
+  padding:9px 13px !important;
+  box-sizing:border-box !important;
+  text-align:left !important;
+}
+.hero .trust-row > div > span{
+  grid-column:1 !important;
+  grid-row:1 / span 2 !important;
+  display:flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  width:32px !important;
+  height:32px !important;
+  margin:0 !important;
+  line-height:1 !important;
+}
+.hero .trust-row > div > b,
+.hero .trust-row > div > small{
+  grid-column:2 !important;
+  display:block !important;
+  min-width:0 !important;
+  margin:0 !important;
+  text-align:left !important;
+  line-height:1.25 !important;
+}
+.hero .trust-row > div > b{
+  align-self:end !important;
+  font-size:clamp(12px,1.1vw,14px) !important;
+}
+.hero .trust-row > div > small{
+  align-self:start !important;
+  margin-top:2px !important;
+  font-size:12px !important;
+}
+
+/* Consistent button sizing, centered labels and clean wrapping */
+.hero .hero-actions{
+  display:flex !important;
+  align-items:stretch !important;
+  flex-wrap:wrap !important;
+  gap:12px !important;
+}
+.hero .hero-actions .btn,
+.hero-copy > div[style*="margin-top"] .btn{
+  display:inline-flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  gap:9px !important;
+  min-height:62px !important;
+  padding:14px 22px !important;
+  box-sizing:border-box !important;
+  text-align:center !important;
+  text-decoration:none !important;
+  line-height:1.3 !important;
+  white-space:normal !important;
+}
+.hero .hero-actions .btn span{line-height:1 !important}
+.hero-copy > div[style*="margin-top"]{
+  margin-top:12px !important;
+}
+.hero .only-wb{
+  display:flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  gap:9px !important;
+  text-align:center !important;
+  line-height:1.45 !important;
+  padding:13px 16px !important;
+  box-sizing:border-box !important;
+}
+.hero .only-wb strong{
+  display:inline !important;
+  text-align:center !important;
+  line-height:inherit !important;
+}
+
+@media(max-width:700px){
+  .hero .trust-row{display:grid !important;grid-template-columns:1fr !important}
+  .hero .trust-row > div{width:100% !important;min-height:56px !important}
+  .hero .hero-actions{display:grid !important;grid-template-columns:1fr !important}
+  .hero .hero-actions .btn,
+  .hero-copy > div[style*="margin-top"] .btn{
+    width:100% !important;
+    min-height:56px !important;
+  }
+  .hero .only-wb{align-items:flex-start !important}
+}
+@media(max-width:380px){
+  .hero .eyebrow{font-size:10px !important;letter-spacing:.11em !important;padding:10px 12px !important}
+  .hero .trust-row > div{padding:9px 11px !important}
+}
+</style>
+
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -1521,9 +1643,20 @@ footer a{text-underline-offset:3px}
             <input id="xeServiceSearch" type="search" placeholder="Search a service, e.g. PAN, recharge, ticket..." autocomplete="off" aria-label="Search services">
             <kbd>⌘ K</kbd>
           </label>
+
+          <a class="xe-transactions-quick" href="transactions.html" aria-label="View your transactions">
+            <span aria-hidden="true">▣</span> View Your Transactions <i aria-hidden="true">↗</i>
+          </a>
           <a class="xe-quick-help" href="https://wa.me/919163754511?text=Hello%20X%20ELECTRONICES%2C%20please%20help%20me%20find%20the%20right%20service." target="_blank" rel="noopener">
             <span>Need help choosing?</span><b>Talk to us <i>↗</i></b>
           </a>
+        </div>
+
+
+        <div class="xe-active-services" aria-live="polite" aria-atomic="true">
+          <span class="xe-active-services__pulse" aria-hidden="true"></span>
+          <span><strong id="xeActiveServiceCount">0</strong> <b>Active Services</b></span>
+          <small>Updated automatically</small>
         </div>
 
         <div class="service-filters" role="tablist" aria-label="Service categories">
@@ -2737,6 +2870,113 @@ document.addEventListener("DOMContentLoaded",function(){
     document.addEventListener('DOMContentLoaded',initXePremium,{once:true});
   }else{initXePremium();}
 })();
+</script>
+
+
+<style id="xe-live-service-counter-transaction-flag">
+/* Live service total */
+.xe-active-services{
+  display:flex;align-items:center;gap:10px;width:max-content;max-width:100%;
+  margin:0 0 18px;padding:10px 15px;border:1px solid rgba(22,128,91,.18);
+  border-radius:14px;background:linear-gradient(110deg,#f0fbf6,#fff);
+  color:#173d31;box-shadow:0 7px 20px rgba(18,90,65,.055);
+}
+.xe-active-services__pulse{
+  width:9px;height:9px;flex:0 0 9px;border-radius:50%;background:#16a36a;
+  box-shadow:0 0 0 4px rgba(22,163,106,.13);
+}
+.xe-active-services strong{font-size:17px;font-weight:850;color:#08764f;font-variant-numeric:tabular-nums}
+.xe-active-services b{font-size:13px;font-weight:800}
+.xe-active-services small{padding-left:9px;border-left:1px solid #d6e9df;color:#688176;font-size:11px}
+
+/* Transaction shortcut beside the search field */
+.xe-transactions-quick{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:48px;padding:0 16px;flex:0 0 auto;box-sizing:border-box;
+  border:1px solid rgba(151,0,31,.18);border-radius:13px;
+  background:linear-gradient(135deg,#fff7f8,#fff);
+  color:#97001f!important;font-size:13px;font-weight:800;text-decoration:none!important;
+  white-space:nowrap;transition:transform .2s ease,box-shadow .2s ease,background .2s ease;
+}
+.xe-transactions-quick i{font-style:normal;font-size:16px}
+.xe-transactions-quick:hover{transform:translateY(-2px);background:#fff0f3;box-shadow:0 8px 18px rgba(151,0,31,.10)}
+
+/* Rebuild the Indian tricolour so it stays crisp and visible at desktop and mobile sizes */
+.serving-card .india-flag{
+  position:relative!important;display:inline-flex!important;flex:0 0 46px!important;
+  flex-direction:column!important;justify-content:center!important;align-items:stretch!important;
+  width:46px!important;height:31px!important;min-width:46px!important;min-height:31px!important;
+  overflow:hidden!important;border:1px solid rgba(18,35,55,.22)!important;border-radius:4px!important;
+  background:#fff!important;box-shadow:0 2px 7px rgba(0,0,0,.16)!important;
+  vertical-align:middle!important;isolation:isolate!important;
+}
+.serving-card .india-flag i,
+.serving-card .india-flag b,
+.serving-card .india-flag em{
+  display:block!important;position:relative!important;flex:1 1 33.333%!important;
+  width:100%!important;height:33.333%!important;min-height:0!important;margin:0!important;
+  padding:0!important;border:0!important;border-radius:0!important;
+}
+.serving-card .india-flag i{background:#ff9933!important}
+.serving-card .india-flag b{background:#fff!important}
+.serving-card .india-flag em{background:#138808!important}
+.serving-card .india-flag u{
+  position:absolute!important;z-index:2!important;left:50%!important;top:50%!important;
+  display:block!important;width:10px!important;height:10px!important;min-width:10px!important;
+  min-height:10px!important;margin:0!important;padding:0!important;
+  transform:translate(-50%,-50%)!important;border:1.35px solid #000080!important;
+  border-radius:50%!important;text-decoration:none!important;
+  background:repeating-conic-gradient(from 0deg,#000080 0deg 3deg,transparent 3deg 15deg)!important;
+}
+.serving-card .india-flag u:after{
+  content:"";position:absolute;inset:2.5px;border-radius:50%;background:#000080;
+}
+@media(max-width:760px){
+  .xe-service-tools{display:flex!important;flex-wrap:wrap!important}
+  .xe-service-tools .xe-service-search{flex:1 1 100%!important;min-width:0!important}
+  .xe-transactions-quick{flex:1 1 100%!important;width:100%!important;min-height:46px!important}
+  .xe-service-tools .xe-quick-help{flex:1 1 100%!important}
+}
+@media(min-width:761px){
+  .xe-service-tools{flex-wrap:wrap!important}
+  .xe-service-tools .xe-service-search{flex:1 1 360px!important;min-width:240px!important}
+  .xe-transactions-quick{align-self:stretch!important}
+}
+@media(max-width:420px){
+  .xe-active-services{width:100%;justify-content:center;flex-wrap:wrap;gap:7px}
+  .xe-active-services small{padding-left:0;border-left:0}
+  .serving-card .india-flag{width:42px!important;height:28px!important;min-width:42px!important;min-height:28px!important;flex-basis:42px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .xe-transactions-quick{transition:none!important}
+}
+</style>
+<script id="xe-live-active-service-counter">
+document.addEventListener("DOMContentLoaded",function(){
+  const grid=document.querySelector(".premium-service-grid");
+  const output=document.getElementById("xeActiveServiceCount");
+  if(!grid||!output)return;
+
+  const countActiveServices=()=>{
+    const total=grid.querySelectorAll(
+      ".premium-service-card:not([data-active='false']):not(.is-inactive)"
+    ).length;
+    output.textContent=String(total);
+    const label=output.closest(".xe-active-services");
+    if(label)label.setAttribute("aria-label",total+" active services");
+  };
+
+  countActiveServices();
+
+  // Recount when service cards are added, removed or marked inactive/active.
+  const observer=new MutationObserver(countActiveServices);
+  observer.observe(grid,{
+    childList:true,
+    subtree:true,
+    attributes:true,
+    attributeFilter:["data-active","class"]
+  });
+});
 </script>
 
 </body>
