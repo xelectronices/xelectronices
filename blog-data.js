@@ -25,9 +25,9 @@ window.XE_BLOG_NOTICES = [
   {
     type: "Event & Notice",
     label: "Events & Notice Board",
-    title: "Tatkal Tickets Booking Are Now Live",
-    description: "Now You Can Book Confirm Tatkal Tickest for Your Travel",
-    meta: ["Tatkal Ticket", "Confirm Tickets", "Train Ticket", "Liluah"],
+    title: "HAPPY NEW YEAR 2027",
+    description: "WISHING YOU ALL A VERY HAPPY NEW YEAR OF 2027",
+    meta: ["HAPPY NEW YEAR", "2027", "NEW YEAR", "INDIA"],
     whatsappText: "Hello X ELECTRONICES, I Want to Book Tatkal Ticket."
   }
 ];
